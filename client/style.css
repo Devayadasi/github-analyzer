@@ -275,3 +275,20 @@ button:disabled {
         padding: 1.5rem;
     }
 }
+/* 🔥 Projects Links Styling */
+#projectsContainer a {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.08);
+}
+
+#projectsContainer a:hover {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+    transform: translateX(4px);
+}

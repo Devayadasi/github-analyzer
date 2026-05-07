@@ -54,6 +54,7 @@
                     src="https://via.placeholder.com/100" 
                     alt="Profile Image"
                 >
+
                 <div class="profile-info">
                     <h2 id="fullName">Name</h2>
                     <p id="bio">Bio goes here...</p>
@@ -62,6 +63,7 @@
 
             <!-- Stats -->
             <div class="stats-grid">
+
                 <div class="stat-item">
                     <span class="label">Repositories</span>
                     <span id="repoCount" class="value">0</span>
@@ -71,19 +73,22 @@
                     <span class="label">Top Language</span>
                     <span id="topLanguage" class="value badge">N/A</span>
                 </div>
+
             </div>
 
-            <!-- Top Project -->
+            <!-- Projects -->
             <div class="project-box">
-                <h3>Top Project</h3>
-                <a id="topProjectLink" href="#" target="_blank" rel="noopener noreferrer">
-                    Project Name
-                </a>
+                <h3>Projects</h3>
+
+                <div id="projectsContainer">
+                    <!-- Projects will appear here -->
+                </div>
             </div>
 
             <!-- AI Summary -->
             <div class="ai-summary">
                 <h3>AI-Generated Summary</h3>
+
                 <p id="aiSummaryText">
                     The AI analysis will appear here...
                 </p>
@@ -94,5 +99,6 @@
 
     <!-- Script -->
     <script src="script.js"></script>
+
 </body>
 </html>

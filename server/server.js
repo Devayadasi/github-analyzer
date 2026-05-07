@@ -10,14 +10,12 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Needed for __dirname in ES modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 app.use(cors());
 app.use(express.json());
 
-// 🔥 Serve frontend
 app.use(express.static(path.join(__dirname, "../client")));
 
 app.get("/", (req, res) => {
@@ -27,8 +25,9 @@ app.get("/", (req, res) => {
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
 
-// 🔗 GitHub Fetch
+// Fetch GitHub Data
 const getGitHubData = async (username) => {
+
   const headers = GITHUB_TOKEN
     ? { Authorization: `token ${GITHUB_TOKEN}` }
     : {};
@@ -53,7 +52,7 @@ const getGitHubData = async (username) => {
   return { user, repos };
 };
 
-// 🧠 Analyze repos
+// Analyze repos
 const analyzeRepos = (repos) => {
 
   if (!repos || repos.length === 0) {
@@ -80,7 +79,6 @@ const analyzeRepos = (repos) => {
     );
   }
 
-  // 🔥 ALL PROJECTS
   const allProjects = repos.map(repo => ({
     name: repo.name,
     url: repo.html_url
@@ -92,7 +90,7 @@ const analyzeRepos = (repos) => {
   };
 };
 
-// 🤖 AI Summary
+// AI Summary
 const getAISummary = async (data) => {
 
   if (!OPENROUTER_API_KEY) {
@@ -140,7 +138,7 @@ Total Repos: ${data.totalRepos}`
   }
 };
 
-// 🚀 API Route
+// API Route
 app.get("/analyze/:username", async (req, res) => {
 
   const { username } = req.params;
@@ -163,10 +161,7 @@ app.get("/analyze/:username", async (req, res) => {
       profile_image: user.avatar_url,
       total_repositories: repos.length,
       top_language: analysis.topLanguage,
-
-      // 🔥 SEND ALL PROJECTS
       projects: analysis.allProjects,
-
       ai_summary: aiSummary
     });
 
@@ -178,7 +173,7 @@ app.get("/analyze/:username", async (req, res) => {
   }
 });
 
-// ▶️ Start server
+// Start Server
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
